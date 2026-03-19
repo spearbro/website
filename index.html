@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>spear code / разработка</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Clash+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #0c0c0f;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            color: #e8e8e8;
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 60px 24px;
+        }
+
+        hr {
+            border: none;
+            border-top: 1px solid #222;
+            margin: 60px 0;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 120px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #222;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 24px;
+        }
+
+        .scompany {
+            font-size: 20px;
+            font-weight: 600;
+            letter-spacing: 1px;
+            color: #ffffff;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+        }
+
+        .scompany span {
+            color: #666;
+            font-weight: 400;
+        }
+
+        .spear {
+            font-family: 'Space Grotesk', 'SF Mono', Monaco, 'Cascadia Code', 'Roboto Mono', monospace;
+            font-size: 20px;
+            font-weight: 500;
+            color: #d0d0d0;
+            border-left: 1px solid #333;
+            padding-left: 24px;
+        }
+
+        .status {
+            font-size: 14px;
+            color: #666;
+            font-family: 'Space Grotesk', 'SF Mono', Monaco, monospace;
+        }
+
+        .hero {
+            margin-bottom: 140px;
+            max-width: 900px;
+        }
+
+        .hero h1 {
+            font-family: 'Clash Display', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            font-size: 5rem;
+            font-weight: 700;
+            line-height: 1.0;
+            margin-bottom: 30px;
+            color: #ffffff;
+            letter-spacing: -0.03em;
+        }
+
+        .hero p {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            font-size: 1.35rem;
+            color: #aaa;
+            max-width: 700px;
+            line-height: 1.5;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 50px 40px;
+            margin-bottom: 100px;
+        }
+
+        .service-item {
+            border-top: 1px solid #222;
+            padding-top: 24px;
+        }
+
+        .service-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            margin-bottom: 16px;
+        }
+
+        .service-title {
+            font-family: 'Clash Display', 'Inter', -apple-system, sans-serif;
+            font-size: 1.6rem;
+            font-weight: 600;
+            color: #ffffff;
+        }
+
+        .service-price {
+            font-family: 'Space Grotesk', 'SF Mono', Monaco, monospace;
+            font-size: 1rem;
+            color: #aaa;
+        }
+
+        .service-description {
+            color: #888;
+            font-size: 1rem;
+            margin-bottom: 12px;
+        }
+
+        .price-detail {
+            font-family: 'Space Grotesk', 'SF Mono', Monaco, monospace;
+            font-size: 0.9rem;
+            color: #555;
+            line-height: 1.5;
+        }
+
+        .tech-section {
+            margin: 120px 0;
+        }
+
+        .tech-section h2 {
+            font-size: 1rem;
+            font-weight: 500;
+            color: #666;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 30px;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .tech-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px 30px;
+        }
+
+        .tech-list span {
+            font-family: 'Space Grotesk', 'SF Mono', Monaco, monospace;
+            font-size: 1.1rem;
+            color: #c0c0c0;
+        }
+
+        .process-section {
+            margin: 120px 0;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 40px;
+        }
+
+        .process-item {
+            border-top: 1px solid #222;
+            padding-top: 20px;
+        }
+
+        .process-number {
+            font-family: 'Space Grotesk', monospace;
+            font-size: 1rem;
+            color: #555;
+            margin-bottom: 15px;
+        }
+
+        .process-title {
+            font-family: 'Clash Display', 'Inter', sans-serif;
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: #fff;
+            margin-bottom: 12px;
+        }
+
+        .process-desc {
+            color: #777;
+            font-size: 0.95rem;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .hosting-block {
+            background: #111;
+            padding: 50px;
+            margin: 100px 0;
+            border: 1px solid #222;
+        }
+
+        .hosting-block h3 {
+            font-family: 'Clash Display', 'Inter', sans-serif;
+            font-size: 1.8rem;
+            font-weight: 600;
+            color: #fff;
+            margin-bottom: 12px;
+        }
+
+        .hosting-block p {
+            color: #888;
+            font-size: 1.1rem;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .hosting-price {
+            font-family: 'Space Grotesk', monospace;
+            color: #fff;
+            font-size: 2rem;
+            margin-top: 25px;
+        }
+
+        .projects-section {
+            margin: 120px 0;
+        }
+
+        .projects-section h2 {
+            font-family: 'Clash Display', 'Inter', sans-serif;
+            font-size: 2rem;
+            font-weight: 600;
+            color: #fff;
+            margin-bottom: 40px;
+        }
+
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 30px;
+        }
+
+        .project-card {
+            background: #111;
+            border: 1px solid #222;
+            padding: 30px;
+            transition: 0.2s;
+        }
+
+        .project-card:hover {
+            border-color: #444;
+        }
+
+        .project-title {
+            font-family: 'Clash Display', 'Inter', sans-serif;
+            font-size: 1.4rem;
+            font-weight: 600;
+            color: #fff;
+            margin-bottom: 12px;
+        }
+
+        .project-description {
+            color: #888;
+            font-size: 0.95rem;
+            line-height: 1.5;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .contact-section {
+            margin: 120px 0 80px;
+            text-align: left;
+        }
+
+        .contact-label {
+            font-size: 0.9rem;
+            color: #666;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 20px;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .contact-telegram {
+            font-family: 'Space Grotesk', 'SF Mono', Monaco, 'Cascadia Code', monospace;
+            font-size: 4rem;
+            font-weight: 600;
+            color: #ffffff;
+            text-decoration: none;
+            border-bottom: 2px solid #333;
+            padding-bottom: 10px;
+            display: inline-block;
+            line-height: 1.1;
+        }
+
+        .contact-telegram:hover {
+            border-bottom-color: #777;
+        }
+
+        .footer {
+            margin-top: 120px;
+            padding-top: 30px;
+            border-top: 1px solid #222;
+            font-size: 0.9rem;
+            color: #555;
+            display: flex;
+            justify-content: space-between;
+            font-family: 'Inter', sans-serif;
+        }
+
+        @media (max-width: 700px) {
+            .hero h1 {
+                font-size: 3rem;
+            }
+            .services-grid, .process-section, .projects-grid {
+                grid-template-columns: 1fr;
+            }
+            .contact-telegram {
+                font-size: 2.5rem;
+                word-break: break-all;
+            }
+            .header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="logo">
+                <div class="scompany">SCOMPANY</div>
+                <div class="spear">spear code</div>
+            </div>
+            <div class="status">available for work</div>
+        </div>
+
+        <div class="hero">
+            <h1>пишу код,<br>который работает</h1>
+            <p>Telegram боты, парсеры, веб-сайты, автоматизация. Быстро, без лишнего, с поддержкой.</p>
+        </div>
+
+        <div class="services-grid">
+            <div class="service-item">
+                <div class="service-header">
+                    <div class="service-title">Telegram боты</div>
+                    <div class="service-price">5–65$</div>
+                </div>
+                <div class="service-description">
+                    Любые боты: магазины, уведомления, админки, API.
+                </div>
+                <div class="price-detail">
+                    от 5$ (простой) до 65$ (сложный)
+                </div>
+            </div>
+            <div class="service-item">
+                <div class="service-header">
+                    <div class="service-title">Парсеры</div>
+                    <div class="service-price">5–100$</div>
+                </div>
+                <div class="service-description">
+                    Сбор данных с сайтов, API, Selenium, YML.
+                </div>
+                <div class="price-detail">
+                    с готовыми API от 5$ · без API от 15$ до 100$
+                </div>
+            </div>
+            <div class="service-item">
+                <div class="service-header">
+                    <div class="service-title">Веб-сайты</div>
+                    <div class="service-price">10–25$</div>
+                </div>
+                <div class="service-description">
+                    Лендинги, многостраничные сайты, адаптив.
+                </div>
+                <div class="price-detail">
+                    от 10$ до 25$ · каждая новая страница +3$
+                </div>
+            </div>
+            <div class="service-item">
+                <div class="service-header">
+                    <div class="service-title">Автоматизация</div>
+                    <div class="service-price">договорная</div>
+                </div>
+                <div class="service-description">
+                    Скрипты для бизнеса, оптимизация процессов.
+                </div>
+                <div class="price-detail">
+                    цена обсуждается индивидуально
+                </div>
+            </div>
+            <div class="service-item">
+                <div class="service-header">
+                    <div class="service-title">Индивидуальный товар</div>
+                    <div class="service-price">договорная</div>
+                </div>
+                <div class="service-description">
+                    Любая другая задача, связанная с кодом. Обсудим, придумаем, реализуем.
+                </div>
+                <div class="price-detail">
+                    цена по договоренности
+                </div>
+            </div>
+        </div>
+
+        <div class="tech-section">
+            <h2>инструменты</h2>
+            <div class="tech-list">
+                <span>Python</span>
+                <span>JavaScript</span>
+                <span>C++</span>
+                <span>PHP</span>
+                <span>Aiogram</span>
+                <span>Selenium</span>
+                <span>YML</span>
+            </div>
+        </div>
+
+        <div class="process-section">
+            <div class="process-item">
+                <div class="process-number">01</div>
+                <div class="process-title">Обсуждение</div>
+                <div class="process-desc">Четко фиксирую задачу, сроки и цену. Без воды.</div>
+            </div>
+            <div class="process-item">
+                <div class="process-number">02</div>
+                <div class="process-title">Разработка</div>
+                <div class="process-desc">Пишу код, держу в курсе, показываю промежуточные результаты.</div>
+            </div>
+            <div class="process-item">
+                <div class="process-number">03</div>
+                <div class="process-title">Поддержка</div>
+                <div class="process-desc">После сдачи помогаю с правками и хостингом.</div>
+            </div>
+        </div>
+
+        <div class="hosting-block">
+            <h3>Хостинг под ключ</h3>
+            <p>За небольшую плату поставлю ваш веб-сайт на хостинг. Поддержка, настройка, домен.</p>
+            <div class="hosting-price">от 500 ₽</div>
+        </div>
+
+        <div class="projects-section">
+            <h2>последние работы</h2>
+            <div class="projects-grid">
+                <div class="project-card">
+                    <div class="project-title">Чекер ГУ</div>
+                    <div class="project-description">Проверка зарегистрирован ли номер на госуслугах.</div>
+                </div>
+                <div class="project-card">
+                    <div class="project-title">Парсер МТС</div>
+                    <div class="project-description">Автоматизированный парсинг реальных номеров МТС.</div>
+                </div>
+                <div class="project-card">
+                    <div class="project-title">Система преследования цели</div>
+                    <div class="project-description">Умеет отслеживать каждое движение по лицу.</div>
+                </div>
+            </div>
+        </div>
+
+        <div style="margin: 60px 0; color: #888; font-size: 1rem; border-left: 2px solid #333; padding-left: 20px;">
+            Работаю как с мобильными устройствами, так и с ПК — любой формат.
+        </div>
+
+        <div class="contact-section">
+            <div class="contact-label">связь</div>
+            <a href="https://t.me/spearbro" class="contact-telegram" target="_blank">@spearbro</a>
+            <div style="margin-top: 30px; color: #666; font-size: 0.95rem;">
+                Telegram · ответ в течение дня
+            </div>
+        </div>
+
+        <div class="footer">
+            <div>scompany & spear code</div>
+            <div>код без компромиссов</div>
+        </div>
+    </div>
+</body>
+</html>
